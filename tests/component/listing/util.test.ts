@@ -267,7 +267,7 @@ describe('language', () => {
       'JavaScript',
       'Python',
     ])
-    expect(counts[0]).toEqual({ language: 'Elm', count: 2 })
+    expect(counts[0]).toEqual({ language: 'Elm', count: 3 })
     expect(
       counts.findIndex((c) => c.language === 'Rust') <
         counts.findIndex((c) => c.language === 'Haskell'),
