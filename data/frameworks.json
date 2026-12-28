@@ -3523,6 +3523,40 @@
     "updatedAt": "2026-12-17T11:22:10Z"
   },
   {
+    "id": "braxton",
+    "name": "Braxton",
+    "language": "Java",
+    "elmFamily": false,
+    "targets": ["tui"],
+    "tier": "full",
+    "repo": "https://github.com/dhoard/braxton",
+    "summary": "A Model-Update-View terminal UI framework for Java 25, with immutable records as models, sealed messages, commands and subscriptions as inert values, and its own native POSIX terminal layer.",
+    "snippetSource": "https://github.com/dhoard/braxton/blob/main/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "managed"
+    },
+    "notes": [
+      "mvu.Component<M, Msg, Out> has init(InitContext), update(M model, Msg message) and view(M model, ViewContext), each returning a value: update returns an Update<M, Msg, Out> of the next model, one inert Command and typed outputs (Update.next(model, command)); the README says no component gets a terminal, executor, clock or runtime handle.",
+      "Models are immutable values (Java records) and messages are application-owned enums or sealed types, dispatched with an exhaustive switch.",
+      "Command values are inert descriptions the runtime interprets: Command.task(id, work, onSuccess, onFailure), delay, monotonicTime, copy, readClipboard, exec, suspend, dispatch, batch, sequence, cancel and quit; results come back to update as messages.",
+      "Sub is native: subscriptions(M model) returns a Subscription (Subscription.interval, resize, facts or source(id, configuration, emitter -> closeable, mapper)), and after every commit the runtime reconciles it against the live set, closing changed or removed sources by id.",
+      "Ports are managed: Application.start returns a ProgramHandle whose send(message) and trySend(message) deliver messages into the loop from another thread.",
+      "Child components are mounted with Mount and a ModelLens into the model of the parent, and children(model) declares them, so the parent holds their state, as in the nested pattern of Elm; the runtime only scopes their commands and subscriptions, so it is full TEA.",
+      "New: the first Java entry for the terminal (tui) and the first Java entry with a view; Mobius, the only other Java entry, is a headless loop for Android."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-28T14:59:15Z",
+    "stars": 1,
+    "createdAt": "2026-10-17T23:13:03Z",
+    "updatedAt": "2026-12-14T22:21:39Z"
+  },
+  {
     "id": "layoutz-clojure",
     "name": "Layoutz (Clojure)",
     "language": "Clojure",
