@@ -3554,5 +3554,39 @@
     "createdAt": "2025-07-05T21:46:18Z",
     "updatedAt": "2026-12-24T16:31:55Z",
     "stars": 405
+  },
+  {
+    "id": "dartea-elm",
+    "name": "Dartea (Elm)",
+    "language": "Elm",
+    "elmFamily": true,
+    "targets": ["web"],
+    "tier": "full",
+    "repo": "https://github.com/jongleb/dartea",
+    "website": "https://jongleb.github.io/dartea/",
+    "logo": "dartea-elm.svg",
+    "summary": "A compiler for TEA apps in Elm syntax, written in OCaml, which emits ES modules and compiles views to DOM templates, no virtual DOM.",
+    "snippetSource": "https://github.com/jongleb/dartea/blob/main/website/examples/Counter.elm",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "native",
+      "sub": "native",
+      "ports": "native"
+    },
+    "notes": [
+      "The syntax and the types are those of Elm, but the compiler and the runtime are its own: Browser.element takes update : msg -> model -> ( model, Cmd msg ) and subscriptions : model -> Sub msg (https://github.com/jongleb/dartea/blob/main/lib/prelude/packages/browser/Browser.elm).",
+      "Ports are typed, as in Elm: port ask : Float -> Cmd msg goes out and port answer : (String -> msg) -> Sub msg comes in (https://github.com/jongleb/dartea/blob/main/website/examples/Ports.elm).",
+      "The static part of a view is a DOM template, created once and then cloned, and an update writes only the dynamic values that changed, compared by reference.",
+      "Plain Elm packages install from package.elm-lang.org, but packages with kernel JavaScript or effect modules do not run; Process and a part of elm/time are missing (https://jongleb.github.io/dartea/guides/coming-from-elm/).",
+      "Not related to the Dartea for Flutter (p69/dartea), which is an entry of its own."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-27T14:47:04Z",
+    "createdAt": "2023-11-05T11:49:55Z",
+    "updatedAt": "2026-12-27T14:18:40Z",
+    "stars": 6
   }
 ]
