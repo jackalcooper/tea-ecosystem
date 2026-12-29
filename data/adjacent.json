@@ -1317,6 +1317,38 @@
     "updatedAt": "2026-12-27T19:47:32Z"
   },
   {
+    "id": "nuri",
+    "name": "Nuri",
+    "language": "C#",
+    "elmFamily": false,
+    "targets": ["desktop"],
+    "tier": "adjacent",
+    "repo": "https://github.com/lukewire129/Nuri",
+    "summary": "A React-style MVU library for C# desktop apps: components with hooks render a virtual tree into native WPF and Avalonia controls; effects run in handlers and useEffect.",
+    "snippetSource": "https://github.com/lukewire129/Nuri/blob/main/README.md",
+    "rubric": {
+      "model": "native",
+      "msg": "native",
+      "update": "native",
+      "view": "native",
+      "cmd": "equivalent",
+      "sub": "managed",
+      "ports": "missing"
+    },
+    "notes": [
+      "Misses Cmd: useReducer<TState, TAction>(Func<TState, TAction, TState> reducer, TState initialState) returns the state and a dispatch, and the reducer returns only the next state, so effects run in event handlers and useEffect, as in React useReducer (src/Nuri/UI/ComponentBase.cs).",
+      "The README leads with useState, whose setter takes a function of the current value (setCount(current => current + 1)) called from a handler; useReducer is the typed way, with TAction as the message type.",
+      "Sub is managed: useEffect(Func<Action?> effect, dependencies) is declared in the component, runs after the tree is committed, and its cleanup runs before a changed effect runs again and on unmount (docs/guides/HOOKS.md).",
+      "The view is the Render() method of a Component, which returns a platform-neutral IElement tree that the runtime diffs and patches into WPF or Avalonia controls; state is local to each component, and a Store<T> with Set(next) shares state across components.",
+      "Ports are missing: the README and the hook guide show no handle that sends messages in from the host; the host shares state by calling Set(next) on a Store<T>, plain C# calls."
+    ],
+    "verified": true,
+    "discoveredAt": "2026-12-28T14:59:15Z",
+    "stars": 7,
+    "createdAt": "2026-06-10T21:14:53Z",
+    "updatedAt": "2026-12-01T21:03:51Z"
+  },
+  {
     "id": "edifice",
     "name": "Edifice",
     "language": "Python",
